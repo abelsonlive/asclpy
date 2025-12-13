@@ -1,6 +1,6 @@
 [project]
 name = "asclpy"
-version = "0.1.1"
+version = "0.1.2"
 description = "Parser for .ascl (Ableton Scala) tuning files with bundled tuning library"
 readme = "README.md"
 requires-python = ">=3.13"

@@ -15,7 +15,8 @@ def cli():
 
 
 @cli.command()
-def list():
+@click.option("--compact", is_flag=True, help="Omit descriptions and warnings")
+def list(compact: bool):
     """List all available tunings with their documentation and validation warnings."""
     registry = get_default_registry()
 
@@ -29,8 +30,8 @@ def list():
             # Display tuning name
             click.echo(click.style(f"\n{name}", fg="green", bold=True))
 
-            # Display description if available
-            if data.description:
+            # Display description if available (unless compact)
+            if not compact and data.description:
                 click.echo(f"  {data.description}")
 
             # Display basic info
@@ -65,8 +66,12 @@ def list():
                             f"  Range: octave {nr.min_octave}.{nr.min_index} - unlimited"
                         )
 
-            # Display validation warnings if any
-            if hasattr(data, "validation_warnings") and data.validation_warnings:
+            # Display validation warnings if any (unless compact)
+            if (
+                not compact
+                and hasattr(data, "validation_warnings")
+                and data.validation_warnings
+            ):
                 click.echo(click.style("  ⚠️  Warnings:", fg="yellow"))
                 for warning in data.validation_warnings:
                     click.echo(click.style(f"     • {warning}", fg="yellow"))

@@ -35,6 +35,12 @@ Displays all available tunings with:
 - Valid MIDI note range
 - Validation warnings (if any)
 
+```bash
+asclpy list --compact
+```
+
+Omits descriptions and warnings from the list of tunings.
+
 ### Generate Frequency Table
 
 ```bash
