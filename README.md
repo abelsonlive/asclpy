@@ -16,7 +16,7 @@ A Python library and command-line tool for parsing .ascl (Ableton Scala) tuning 
 ## Installation
 
 ```bash
-pip install -e .
+pip install asclpy
 ```
 
 ## Command-Line Interface

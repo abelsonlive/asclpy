@@ -41,3 +41,8 @@ include = ["asclpy*"]
 
 [tool.setuptools.package-data]
 asclpy = ["tunings/**/*.ascl"]
+
+[dependency-groups]
+dev = [
+    "twine>=6.2.0",
+]
