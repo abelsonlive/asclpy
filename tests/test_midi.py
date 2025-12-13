@@ -1,9 +1,7 @@
 """Tests for MIDI mapping functionality."""
 
 import pytest
-import math
 from asclpy.parser import parse_ascl_string
-from asclpy.midi import MidiMapper
 from asclpy.loader import load_tuning
 
 
@@ -87,7 +85,6 @@ Test tuning
 !
 ! @ABL REFERENCE_PITCH 4 9 432.0
 """
-    from asclpy.parser import parse_ascl_string
     from asclpy.tuning import Tuning
 
     data = parse_ascl_string(ascl_content)
@@ -125,7 +122,6 @@ Test tuning
 !
 ! @ABL NOTE_RANGE_BY_FREQUENCY 100.0 1000.0
 """
-    from asclpy.parser import parse_ascl_string
     from asclpy.tuning import Tuning
 
     data = parse_ascl_string(ascl_content)
@@ -163,7 +159,6 @@ Test tuning
 ! @ABL REFERENCE_PITCH 4 0 261.63
 ! @ABL NOTE_RANGE_BY_INDEX 1 9 9 0
 """
-    from asclpy.parser import parse_ascl_string
     from asclpy.tuning import Tuning
 
     data = parse_ascl_string(ascl_content)
@@ -258,7 +253,6 @@ Test tuning
 ! @ABL REFERENCE_PITCH 4 0 261.63
 ! @ABL NOTE_RANGE_BY_INDEX 1 9 9 0
 """
-    from asclpy.parser import parse_ascl_string
     from asclpy.tuning import Tuning
 
     data = parse_ascl_string(ascl_content)

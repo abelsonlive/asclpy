@@ -4,8 +4,7 @@ MIDI note to frequency mapping logic for tuning systems.
 
 from __future__ import annotations
 
-import math
-from typing import Dict, Optional, Tuple
+from typing import Dict, Tuple
 
 from .parser import AsclData, NoteRange
 from .constants import (
@@ -190,9 +189,6 @@ class MidiMapper:
         else:
             # For non-12-note systems, map to MIDI range centered around reference
             # This is approximate - the spec doesn't fully define this
-            ref_midi = self._octave_index_to_midi(
-                self.reference_octave, self.reference_index
-            )
             min_midi = self._octave_index_to_midi(
                 note_range.min_octave, note_range.min_index
             )

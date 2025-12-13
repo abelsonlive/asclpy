@@ -5,7 +5,6 @@ from asclpy.parser import parse_ascl_string
 from asclpy.validation import (
     validate_ascl_data,
     ValidationError,
-    ValidationWarning,
 )
 
 
@@ -204,7 +203,7 @@ Bohlen-Pierce
 3/1
 """
     data = parse_ascl_string(ascl_content)
-    warnings = validate_ascl_data(data)
+    validate_ascl_data(data)
 
     # Might warn about non-octave
     # (this is informational, not necessarily wrong)
@@ -271,7 +270,7 @@ Test
 """
     data = parse_ascl_string(ascl_content)
     # Should not raise
-    warnings = validate_ascl_data(data)
+    validate_ascl_data(data)
 
 
 def test_multiple_errors():

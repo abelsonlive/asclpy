@@ -219,7 +219,7 @@ def test_tuning_inequality_with_non_tuning():
 
     assert tuning != "not a tuning"
     assert tuning != 42
-    assert tuning != None
+    assert tuning is not None
 
 
 def test_tuning_repr():

@@ -4,7 +4,7 @@ Tuning system representation.
 
 from __future__ import annotations
 
-from typing import Dict, List, Optional, Tuple
+from typing import Dict, Optional, Tuple
 
 from .parser import AsclData
 from .midi import MidiMapper

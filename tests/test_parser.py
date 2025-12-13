@@ -1,8 +1,6 @@
 """Tests for ASCL parser."""
 
-import pytest
-from pathlib import Path
-from asclpy.parser import parse_ascl_file, parse_ascl_string, AsclData, Pitch
+from asclpy.parser import parse_ascl_string, Pitch
 
 
 def test_parse_12tet():

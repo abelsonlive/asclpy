@@ -4,10 +4,11 @@ clean:
 	rm -rf build/ dist/
 
 test:
-	uv run pytest . 
+	uv run pytest
 
 lint:
-	uv run black asclpy/*.py tests/*.py examples/*.py
+	uv run ruff check --fix asclpy/ tests/
+	uv run ruff format asclpy/ tests/
 
 install:
 	uv sync

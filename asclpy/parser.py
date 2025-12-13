@@ -6,7 +6,6 @@ ASCL is an Ableton-specific extension to the SCL (Scala) file format.
 
 from __future__ import annotations
 
-import re
 from dataclasses import dataclass
 from pathlib import Path
 from typing import List, Optional, Union
@@ -114,9 +113,6 @@ def parse_ascl_string(content: str) -> AsclData:
     if not lines:
         raise ValueError("Empty file")
 
-    # Check for UTF-8 (Python strings are already Unicode, but we check for ABL extensions)
-    has_abl_extensions = any("@ABL" in line for line in lines)
-
     # Parse description (first non-comment line)
     description = ""
     line_idx = 0
@@ -219,7 +215,7 @@ def parse_ascl_string(content: str) -> AsclData:
 
             elif directive == "NOTE_RANGE_BY_FREQUENCY":
                 if len(args) < 1 or len(args) > 2:
-                    raise ValueError(f"NOTE_RANGE_BY_FREQUENCY requires 1-2 arguments")
+                    raise ValueError("NOTE_RANGE_BY_FREQUENCY requires 1-2 arguments")
                 note_range = NoteRange(
                     min_freq=float(args[0]),
                     max_freq=float(args[1]) if len(args) > 1 else None,
@@ -227,7 +223,7 @@ def parse_ascl_string(content: str) -> AsclData:
 
             elif directive == "NOTE_RANGE_BY_INDEX":
                 if len(args) < 2 or len(args) > 4:
-                    raise ValueError(f"NOTE_RANGE_BY_INDEX requires 2-4 arguments")
+                    raise ValueError("NOTE_RANGE_BY_INDEX requires 2-4 arguments")
                 note_range = NoteRange(
                     min_octave=int(args[0]),
                     min_index=int(args[1]),

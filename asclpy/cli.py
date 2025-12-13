@@ -3,7 +3,6 @@ Command-line interface for asclpy.
 """
 
 import click
-from typing import Optional
 
 from .loader import get_default_registry, load_tuning
 
@@ -68,7 +67,7 @@ def list():
 
             # Display validation warnings if any
             if hasattr(data, "validation_warnings") and data.validation_warnings:
-                click.echo(click.style(f"  ⚠️  Warnings:", fg="yellow"))
+                click.echo(click.style("  ⚠️  Warnings:", fg="yellow"))
                 for warning in data.validation_warnings:
                     click.echo(click.style(f"     • {warning}", fg="yellow"))
 

@@ -103,7 +103,7 @@ class TuningRegistry:
         # Not found
         available = ", ".join(sorted(self._tunings.keys())[:10])
         raise KeyError(
-            f"Tuning '{name_or_path}' not found. " f"Available tunings: {available}..."
+            f"Tuning '{name_or_path}' not found. Available tunings: {available}..."
         )
 
     def list(self) -> List[str]:
