@@ -3,7 +3,7 @@
 import pytest
 from asclpy.parser import parse_ascl_string
 from asclpy.loader import load_tuning
-
+from asclpy.tuning import Tuning
 
 def test_midi_mapper_12tet():
     """Test MIDI mapping for 12-TET."""
@@ -85,7 +85,6 @@ Test tuning
 !
 ! @ABL REFERENCE_PITCH 4 9 432.0
 """
-    from asclpy.tuning import Tuning
 
     data = parse_ascl_string(ascl_content)
     tuning = Tuning(data)
@@ -122,7 +121,6 @@ Test tuning
 !
 ! @ABL NOTE_RANGE_BY_FREQUENCY 100.0 1000.0
 """
-    from asclpy.tuning import Tuning
 
     data = parse_ascl_string(ascl_content)
     tuning = Tuning(data)
@@ -159,7 +157,6 @@ Test tuning
 ! @ABL REFERENCE_PITCH 4 0 261.63
 ! @ABL NOTE_RANGE_BY_INDEX 1 9 9 0
 """
-    from asclpy.tuning import Tuning
 
     data = parse_ascl_string(ascl_content)
     tuning = Tuning(data)
@@ -253,7 +250,6 @@ Test tuning
 ! @ABL REFERENCE_PITCH 4 0 261.63
 ! @ABL NOTE_RANGE_BY_INDEX 1 9 9 0
 """
-    from asclpy.tuning import Tuning
 
     data = parse_ascl_string(ascl_content)
     tuning = Tuning(data)
