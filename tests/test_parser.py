@@ -8,8 +8,9 @@ from asclpy.parser import parse_ascl_file, parse_ascl_string, AsclData, Pitch
 def test_parse_12tet():
     """Test parsing 12-TET from file."""
     from asclpy.loader import load_tuning
+
     tuning = load_tuning("12_tet_edo")
-    
+
     assert tuning.notes_per_octave == 12
     assert len(tuning.pitches_cents) == 13  # includes 0.0
     assert "12 tone equal temperament" in tuning.description.lower()
@@ -30,7 +31,7 @@ Test description with unicode: äöü
 2/1
 """
     data = parse_ascl_string(ascl_content)
-    
+
     assert data.notes_per_octave == 7
     assert len(data.pitches) == 7
     assert "unicode" in data.description
@@ -47,7 +48,7 @@ Cents only
 2/1
 """
     data = parse_ascl_string(ascl_content)
-    
+
     assert len(data.pitches) == 3
     assert abs(data.pitches[0].value - 100.0) < 0.01
     assert abs(data.pitches[1].value - 400.5) < 0.01
@@ -66,7 +67,7 @@ Ratios only
 2/1
 """
     data = parse_ascl_string(ascl_content)
-    
+
     assert len(data.pitches) == 4
     # 9/8 = 203.91 cents
     assert 203 < data.pitches[0].value < 204
@@ -88,7 +89,7 @@ Mix of formats
 2/1
 """
     data = parse_ascl_string(ascl_content)
-    
+
     assert len(data.pitches) == 4
     assert abs(data.pitches[0].value - 100.0) < 0.01
     assert 203 < data.pitches[1].value < 204
@@ -106,7 +107,7 @@ Description line
 2/1    ! Octave
 """
     data = parse_ascl_string(ascl_content)
-    
+
     assert len(data.pitches) == 3
     assert abs(data.pitches[0].value - 100.0) < 0.01
 
@@ -124,7 +125,7 @@ Test tuning
 ! @ABL REFERENCE_PITCH 4 2 432.0
 """
     data = parse_ascl_string(ascl_content)
-    
+
     assert data.reference_pitch is not None
     assert data.reference_pitch.frequency == 432.0
     assert data.reference_pitch.note_index == 2
@@ -153,7 +154,7 @@ Test tuning
 ! @ABL NOTE_NAMES C C# D D# E F F# G G# A A# B
 """
     data = parse_ascl_string(ascl_content)
-    
+
     assert len(data.note_names) == 12
     assert data.note_names[0] == "C"
     assert data.note_names[9] == "A"
@@ -181,7 +182,7 @@ Test tuning
 ! @ABL NOTE_RANGE_BY_FREQUENCY 27.5 4186.0
 """
     data = parse_ascl_string(ascl_content)
-    
+
     assert data.note_range is not None
     assert data.note_range.min_freq == 27.5
     assert data.note_range.max_freq == 4186.0
@@ -209,7 +210,7 @@ Test tuning
 ! @ABL NOTE_RANGE_BY_INDEX 21 108
 """
     data = parse_ascl_string(ascl_content)
-    
+
     assert data.note_range is not None
     assert data.note_range.min_octave == 21
     assert data.note_range.min_index == 108
@@ -229,7 +230,7 @@ Test tuning
 ! @ABL LINK "https://example.com/tuning"
 """
     data = parse_ascl_string(ascl_content)
-    
+
     assert data.source == "Scala Archive"
     assert data.link == "https://example.com/tuning"
 
@@ -237,8 +238,9 @@ Test tuning
 def test_parse_non_octave_scale():
     """Test parsing non-octave scale (Bohlen-Pierce)."""
     from asclpy.loader import load_tuning
+
     tuning = load_tuning("bohlen_pierce")
-    
+
     assert tuning.notes_per_octave == 13
     # Last pitch should be 3/1 (1901.96 cents)
     assert tuning.octave_cents > 1200
@@ -249,11 +251,11 @@ def test_pitch_from_string():
     # Cents
     p1 = Pitch.from_string("100.5")
     assert abs(p1.value - 100.5) < 0.01
-    
+
     # Ratio
     p2 = Pitch.from_string("3/2")
     assert 701 < p2.value < 702
-    
+
     # With comment
     p3 = Pitch.from_string("200.0  ! comment")
     assert abs(p3.value - 200.0) < 0.01
@@ -284,7 +286,7 @@ Test tuning
 ! @ABL NOTE_NAMES "C sharp" "D flat" E
 """
     data = parse_ascl_string(ascl_content)
-    
+
     assert data.source == "Source with spaces"
     assert data.link == "http://example.com/path with spaces"
     assert len(data.note_names) == 3
@@ -307,6 +309,6 @@ Test tuning
 2/1
 """
     data = parse_ascl_string(ascl_content)
-    
+
     assert data.notes_per_octave == 3
     assert len(data.pitches) == 3

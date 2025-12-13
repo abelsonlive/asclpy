@@ -30,7 +30,7 @@ def test_valid_12tet():
 """
     data = parse_ascl_string(ascl_content)
     warnings = validate_ascl_data(data)
-    
+
     assert len(warnings) == 0
 
 
@@ -47,7 +47,7 @@ Test
 ! @ABL REFERENCE_PITCH 4 0 2.0
 """
     data = parse_ascl_string(ascl_content)
-    
+
     with pytest.raises(ValidationError, match="(?i)reference"):
         validate_ascl_data(data, strict=True)
 
@@ -65,7 +65,7 @@ Test
 ! @ABL REFERENCE_PITCH 4 0 50000.0
 """
     data = parse_ascl_string(ascl_content)
-    
+
     with pytest.raises(ValidationError, match="(?i)reference"):
         validate_ascl_data(data, strict=True)
 
@@ -83,7 +83,7 @@ Test
 ! @ABL REFERENCE_PITCH 4 15 440.0
 """
     data = parse_ascl_string(ascl_content)
-    
+
     with pytest.raises(ValidationError, match="(?i)reference"):
         validate_ascl_data(data)
 
@@ -103,7 +103,7 @@ Test
 ! @ABL NOTE_NAMES C D E
 """
     data = parse_ascl_string(ascl_content)
-    
+
     with pytest.raises(ValidationError, match="NOTE_NAMES"):
         validate_ascl_data(data)
 
@@ -121,7 +121,7 @@ Test
 ! @ABL NOTE_RANGE_BY_FREQUENCY 4186.0 27.5
 """
     data = parse_ascl_string(ascl_content)
-    
+
     with pytest.raises(ValidationError, match="NOTE_RANGE"):
         validate_ascl_data(data)
 
@@ -140,7 +140,7 @@ Test
 ! @ABL NOTE_RANGE_BY_INDEX 108 0 21 0
 """
     data = parse_ascl_string(ascl_content)
-    
+
     with pytest.raises(ValidationError, match="NOTE_RANGE"):
         validate_ascl_data(data)
 
@@ -159,7 +159,7 @@ Test
 ! @ABL NOTE_RANGE_BY_INDEX 0 0 15 0
 """
     data = parse_ascl_string(ascl_content)
-    
+
     # This should NOT raise an error - wide ranges are allowed
     warnings = validate_ascl_data(data)
     assert isinstance(warnings, list)
@@ -175,10 +175,10 @@ Test
     # Add 156 pitches
     for i in range(1, 157):
         ascl_content += f"{i * 1200 / 156:.2f}\n"
-    
+
     data = parse_ascl_string(ascl_content)
     warnings = validate_ascl_data(data)
-    
+
     # Should have warning about unusual number of notes
     assert len(warnings) > 0 or data.notes_per_octave == 156  # May or may not warn
 
@@ -205,7 +205,7 @@ Bohlen-Pierce
 """
     data = parse_ascl_string(ascl_content)
     warnings = validate_ascl_data(data)
-    
+
     # Might warn about non-octave
     # (this is informational, not necessarily wrong)
 
@@ -222,7 +222,7 @@ Test
 """
     data = parse_ascl_string(ascl_content)
     warnings = validate_ascl_data(data)
-    
+
     # Negative pitches generate warnings, not errors
     assert any("pitch" in w.lower() or "negative" in w.lower() for w in warnings)
 
@@ -239,9 +239,12 @@ Test
 """
     data = parse_ascl_string(ascl_content)
     warnings = validate_ascl_data(data)
-    
+
     # Non-ascending pitches generate warnings, not errors
-    assert any("ascending" in w.lower() or "order" in w.lower() or "less than" in w.lower() for w in warnings)
+    assert any(
+        "ascending" in w.lower() or "order" in w.lower() or "less than" in w.lower()
+        for w in warnings
+    )
 
 
 def test_valid_note_range_with_reference():
@@ -285,7 +288,7 @@ Test
 ! @ABL NOTE_NAMES A
 """
     data = parse_ascl_string(ascl_content)
-    
+
     # Should raise ValidationError for hard constraints (ref note out of range, note names mismatch)
     # And collect warnings for soft constraints (negative pitch, non-ascending)
     with pytest.raises(ValidationError):

@@ -56,7 +56,7 @@ class Tuning:
         # Metadata
         self.source = data.source
         self.link = data.link
-        
+
         # Validation warnings
         self.validation_warnings = data.validation_warnings or []
 
@@ -140,15 +140,15 @@ class Tuning:
 
     def midi_to_freq(self, midi_num: int) -> float:
         """
-        Convert MIDI note number to frequency in Hz.
- for this tuning
+               Convert MIDI note number to frequency in Hz.
+        for this tuning
 
-        Example:
-            >>> tuning = load_tuning("12_tet_edo")
-            >>> tuning.midi_to_freq(69)  # A4
-            440.0
-            >>> tuning.midi_to_freq(60)  # Middle C
-            261.6255653005986
+               Example:
+                   >>> tuning = load_tuning("12_tet_edo")
+                   >>> tuning.midi_to_freq(69)  # A4
+                   440.0
+                   >>> tuning.midi_to_freq(60)  # Middle C
+                   261.6255653005986
         """
         return self._midi_mapper.midi_to_freq(midi_num)
 
@@ -174,7 +174,9 @@ class Tuning:
         return len(self.validation_warnings) > 0
 
     def __repr__(self) -> str:
-        warnings_str = f", {len(self.validation_warnings)} warnings" if self.has_warnings() else ""
+        warnings_str = (
+            f", {len(self.validation_warnings)} warnings" if self.has_warnings() else ""
+        )
         return f"Tuning({self.notes_per_octave} notes, '{self.description[:50]}...'{warnings_str})"
 
     def __eq__(self, other) -> bool:

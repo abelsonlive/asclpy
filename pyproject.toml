@@ -44,5 +44,6 @@ asclpy = ["tunings/**/*.ascl"]
 
 [dependency-groups]
 dev = [
+    "ruff>=0.14.9",
     "twine>=6.2.0",
 ]

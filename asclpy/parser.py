@@ -91,7 +91,7 @@ class AsclData:
     note_range: Optional[NoteRange] = None
     source: Optional[str] = None
     link: Optional[str] = None
-    
+
     # Validation warnings
     validation_warnings: List[str] = None
 

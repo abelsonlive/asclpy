@@ -65,31 +65,37 @@ class MidiMapper:
             self.reference_octave = self.data.reference_pitch.octave
             self.reference_index = self.data.reference_pitch.note_index
             self.reference_frequency = self.data.reference_pitch.frequency
-            
+
             # Determine if this is a loader-added default (MIDI octaves) or user-specified (ASCL octaves)
             # Loader defaults use: octave=3, index varies, freq=440.0 (for 12TET) or other patterns
             # Check if this matches the default pattern
             is_loader_default = (
-                self.reference_octave == DEFAULT_REFERENCE_OCTAVE and 
-                abs(self.reference_frequency - DEFAULT_REFERENCE_FREQUENCY) < 1.0
+                self.reference_octave == DEFAULT_REFERENCE_OCTAVE
+                and abs(self.reference_frequency - DEFAULT_REFERENCE_FREQUENCY) < 1.0
             )
-            
+
             # Calculate which MIDI note corresponds to this octave/index
             if self.notes_per_octave == TET_12_NOTES_PER_OCTAVE:
                 if is_loader_default:
                     # Loader defaults use MIDI octave numbering (octave 3 = MIDI 48-59)
-                    self.reference_midi_note = (self.reference_octave - MIDI_OCTAVE_OFFSET) * 12 + self.reference_index
+                    self.reference_midi_note = (
+                        self.reference_octave - MIDI_OCTAVE_OFFSET
+                    ) * 12 + self.reference_index
                 else:
                     # User-specified REFERENCE_PITCH uses ASCL octave numbers where:
                     # octave N spans MIDI notes (N+1)*12 to (N+2)*12-1
                     # E.g., ASCL octave 4 = MIDI 60-71 (C4-B4 in scientific pitch notation)
-                    self.reference_midi_note = (self.reference_octave + 1) * 12 + self.reference_index
+                    self.reference_midi_note = (
+                        self.reference_octave + 1
+                    ) * 12 + self.reference_index
             else:
                 if is_loader_default:
                     self.reference_midi_note = MIDI_A4
                 else:
                     # For non-12 systems, use approximation with ASCL octaves
-                    self.reference_midi_note = (self.reference_octave + 1) * 12 + self.reference_index
+                    self.reference_midi_note = (
+                        self.reference_octave + 1
+                    ) * 12 + self.reference_index
         else:
             # Default: center around A3 440 Hz (MIDI 69)
             # Default uses MIDI octave numbering where octave 3 = MIDI 48-59
@@ -98,7 +104,9 @@ class MidiMapper:
                 self.reference_octave = DEFAULT_REFERENCE_OCTAVE
                 self.reference_index = DEFAULT_REFERENCE_INDEX_12TET
                 self.reference_frequency = DEFAULT_REFERENCE_FREQUENCY
-                self.reference_midi_note = (DEFAULT_REFERENCE_OCTAVE - MIDI_OCTAVE_OFFSET) * 12 + DEFAULT_REFERENCE_INDEX_12TET
+                self.reference_midi_note = (
+                    DEFAULT_REFERENCE_OCTAVE - MIDI_OCTAVE_OFFSET
+                ) * 12 + DEFAULT_REFERENCE_INDEX_12TET
             else:
                 # For non-12-note systems, center around A440
                 # Use MIDI 69 as the anchor point
@@ -182,11 +190,17 @@ class MidiMapper:
         else:
             # For non-12-note systems, map to MIDI range centered around reference
             # This is approximate - the spec doesn't fully define this
-            ref_midi = self._octave_index_to_midi(self.reference_octave, self.reference_index)
-            min_midi = self._octave_index_to_midi(note_range.min_octave, note_range.min_index)
+            ref_midi = self._octave_index_to_midi(
+                self.reference_octave, self.reference_index
+            )
+            min_midi = self._octave_index_to_midi(
+                note_range.min_octave, note_range.min_index
+            )
 
             if note_range.max_octave is not None and note_range.max_index is not None:
-                max_midi = self._octave_index_to_midi(note_range.max_octave, note_range.max_index)
+                max_midi = self._octave_index_to_midi(
+                    note_range.max_octave, note_range.max_index
+                )
             else:
                 max_midi = min(MIDI_MAX, min_midi + MIDI_NOTE_COUNT - 1)
 
@@ -196,7 +210,9 @@ class MidiMapper:
         """Convert octave and note index to approximate MIDI note number."""
         # Calculate offset from reference in terms of pitch classes
         octave_offset = octave - self.reference_octave
-        total_pitch_classes = octave_offset * self.notes_per_octave + (index - self.reference_index)
+        total_pitch_classes = octave_offset * self.notes_per_octave + (
+            index - self.reference_index
+        )
 
         # Map to MIDI centered around reference pitch
         if self.notes_per_octave == TET_12_NOTES_PER_OCTAVE:
@@ -245,7 +261,9 @@ class MidiMapper:
 
             # Calculate cents from reference
             cents_from_ref_note = self.pitches_cents[index] - reference_pitch_cents
-            cents_from_ref = (octaves_from_ref * self.octave_cents) + cents_from_ref_note
+            cents_from_ref = (
+                octaves_from_ref * self.octave_cents
+            ) + cents_from_ref_note
 
         # Convert cents to frequency ratio: 2^(cents/1200)
         freq_ratio = 2.0 ** (cents_from_ref / 1200.0)

@@ -42,7 +42,7 @@ def validate_ascl_data(data: AsclData, strict: bool = False) -> List[str]:
         ValidationError: If strict=True and data violates soft constraints
     """
     warnings_list = []
-    
+
     # Validate reference pitch
     if data.reference_pitch:
         _validate_reference_pitch(data.reference_pitch, data.notes_per_octave, strict)
@@ -62,7 +62,7 @@ def validate_ascl_data(data: AsclData, strict: bool = False) -> List[str]:
     # Validate pitch definitions and collect warnings
     pitch_warnings = _validate_pitches(data.pitches, data.notes_per_octave, strict)
     warnings_list.extend(pitch_warnings)
-    
+
     return warnings_list
 
 
@@ -72,7 +72,7 @@ def _validate_reference_pitch(
     """Validate REFERENCE_PITCH directive constraints."""
     # Hard constraints from spec
     # Note: We don't validate octave range because MIDI notes are clamped to [0, 127]
-    
+
     if not (0 <= ref.note_index < notes_per_octave):
         raise ValidationError(
             f"Reference pitch note_index {ref.note_index} outside valid range "
@@ -144,7 +144,7 @@ def _validate_note_range(
 
         # Note: We don't validate octave ranges because MIDI notes are clamped to [0, 127]
         # Ableton tunings use wide ranges (e.g., octave -10 to 15) that work fine.
-        
+
         if note_range.max_octave and note_range.max_octave < note_range.min_octave:
             raise ValidationError(
                 f"NOTE_RANGE max_octave {note_range.max_octave} must be >= min_octave {note_range.min_octave}"
@@ -154,7 +154,7 @@ def _validate_note_range(
 def _validate_pitches(pitches: List, notes_per_octave: int, strict: bool) -> List[str]:
     """Validate pitch definitions and return warnings."""
     warnings_list = []
-    
+
     if not pitches:
         raise ValidationError("No pitch definitions found")
 
@@ -192,5 +192,5 @@ def _validate_pitches(pitches: List, notes_per_octave: int, strict: bool) -> Lis
         if strict:
             raise ValidationError(msg)
         warnings_list.append(msg)
-    
+
     return warnings_list
