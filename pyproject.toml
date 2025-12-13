@@ -1,9 +1,9 @@
 [project]
 name = "asclpy"
-version = "0.1.0"
+version = "0.1.1"
 description = "Parser for .ascl (Ableton Scala) tuning files with bundled tuning library"
 readme = "README.md"
-requires-python = ">=3.9"
+requires-python = ">=3.13"
 dependencies = [
     "click>=8.0.0",
 ]
@@ -17,10 +17,7 @@ classifiers = [
     "Topic :: Multimedia :: Sound/Audio",
     "Topic :: Software Development :: Libraries :: Python Modules",
     "Programming Language :: Python :: 3",
-    "Programming Language :: Python :: 3.9",
-    "Programming Language :: Python :: 3.10",
-    "Programming Language :: Python :: 3.11",
-    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
 ]
 
 [project.optional-dependencies]
@@ -44,6 +41,10 @@ asclpy = ["tunings/**/*.ascl"]
 
 [dependency-groups]
 dev = [
+    "pytest>=7.0",
     "ruff>=0.14.9",
     "twine>=6.2.0",
 ]
+
+[tool.uv]
+package = true
